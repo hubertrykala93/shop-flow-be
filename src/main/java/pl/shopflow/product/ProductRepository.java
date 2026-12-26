@@ -27,7 +27,7 @@ public interface ProductRepository extends JpaRepository<ProductEntity, UUID> {
     Page<ProductEntity> findAllForAdmin(Pageable pageable);
 
     List<ProductEntity> findAll();
-    
+
     Optional<ProductEntity> findBySlugAndStatus(String slug, ProductStatus status);
 
     boolean existsByCategoryId(UUID id);
@@ -35,4 +35,13 @@ public interface ProductRepository extends JpaRepository<ProductEntity, UUID> {
     boolean existsBySlug(String slug);
 
     boolean existsBySlugAndIdNot(String slug, UUID id);
+
+    @Query("""
+                SELECT count(DISTINCT p) FROM ProductEntity p
+                JOIN p.variants v
+                WHERE p.status = :status
+                AND v.active = true
+                AND v.stockQuantity - v.reservedQuantity <= :threshold
+            """)
+    long countLowStock(int threshold, ProductStatus status);
 }
