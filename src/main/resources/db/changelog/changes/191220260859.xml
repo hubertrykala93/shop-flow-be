@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+        <changeSet id="191220260859" author="hrykala">
+            <createTable tableName="product_variant">
+                <column name="id" type="UUID">
+                    <constraints primaryKey="true" />
+                </column>
+
+                <column name="version" type="BIGINT" defaultValueNumeric="0">
+                    <constraints nullable="false" />
+                </column>
+                
+                <column name="product_id" type="UUID">
+                    <constraints nullable="false" references="product(id)" foreignKeyName="fk_product_variant_product_id" />
+                </column>
+
+                <column name="sku" type="VARCHAR(255)">
+                    <constraints nullable="false" unique="true" />
+                </column>
+
+                <column name="name" type="VARCHAR(255)">
+                    <constraints nullable="false" />
+                </column>
+
+                <column name="price" type="DECIMAL(12,2)">
+                    <constraints nullable="false" />
+                </column>
+
+                <column name="compare_at_price" type="DECIMAL(12,2)" />
+
+                <column name="stock_quantity" type="INTEGER" defaultValueNumeric="0">
+                    <constraints nullable="false" />
+                </column>
+
+                <column name="reserved_quantity" type="INTEGER" defaultValueNumeric="0">
+                    <constraints nullable="false" />
+                </column>
+
+                <column name="active" type="BOOLEAN" defaultValueBoolean="true">
+                    <constraints nullable="false" />
+                </column>
+            </createTable>
+        </changeSet>
+
+        <changeSet id="191220260859-2" author="hrykala">
+            <sql>ALTER TABLE product_variant ADD CONSTRAINT chk_variant_reserved
+                CHECK (reserved_quantity >= 0 AND reserved_quantity &lt;= stock_quantity)</sql>
+        </changeSet>
+</databaseChangeLog>

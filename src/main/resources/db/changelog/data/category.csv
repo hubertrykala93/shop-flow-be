@@ -1,0 +1,20 @@
+id;name;slug;parent_id
+036cf643-ea5f-5f7a-b8d7-c89b0bb9b268;Audio;audio;NULL
+95d392e9-0708-5cc1-9bdf-103a72710f00;Wireless Headphones;wireless-headphones;036cf643-ea5f-5f7a-b8d7-c89b0bb9b268
+f2c3ae3a-72a7-55bf-9027-1e78ec176e3e;Wired Headphones;wired-headphones;036cf643-ea5f-5f7a-b8d7-c89b0bb9b268
+b2ff3b01-ac30-5cf4-8b19-d02b5582ece3;Bluetooth Speakers;bluetooth-speakers;036cf643-ea5f-5f7a-b8d7-c89b0bb9b268
+937443cf-29e2-59f8-b555-39f0622556ed;Soundbars;soundbars;036cf643-ea5f-5f7a-b8d7-c89b0bb9b268
+e32bff00-42b8-52d3-9d94-3cfa5fe57e4f;Smartphones;smartphones;NULL
+8625013f-80e3-5eed-a87d-cf03f2ae0671;Android;android-phones;e32bff00-42b8-52d3-9d94-3cfa5fe57e4f
+9ef42149-c326-5b8d-850b-f5e591341a14;iPhone;iphone;e32bff00-42b8-52d3-9d94-3cfa5fe57e4f
+3dbad491-04e7-5d37-b925-60602109d09d;Accessories;accessories;NULL
+b0db5ee4-97cd-5478-8014-8fdc6d0ba993;Cases;cases;3dbad491-04e7-5d37-b925-60602109d09d
+fcf27677-5dbd-5ea0-b759-898df4c874d5;Chargers;chargers;3dbad491-04e7-5d37-b925-60602109d09d
+29c52ac3-30be-5178-90a0-1aa2a3f8c024;Cables;cables;3dbad491-04e7-5d37-b925-60602109d09d
+494310c3-2851-536b-9408-7c71174c4632;Power Banks;power-banks;3dbad491-04e7-5d37-b925-60602109d09d
+71440dae-e400-5661-b522-ae993cea90d6;Screen Protectors;screen-protectors;3dbad491-04e7-5d37-b925-60602109d09d
+64609d58-9f4b-5bf0-b58c-cfbc7674b9f1;Computers & Peripherals;computers-peripherals;NULL
+2360e381-9acf-59e2-aa4a-78264b391752;Mice;mice;64609d58-9f4b-5bf0-b58c-cfbc7674b9f1
+fe87550c-3647-5a5f-a803-6a81c620fed8;Keyboards;keyboards;64609d58-9f4b-5bf0-b58c-cfbc7674b9f1
+5bd5e91b-e6b5-5dde-9939-67f7a2f39544;Monitors;monitors;64609d58-9f4b-5bf0-b58c-cfbc7674b9f1
+952faa90-1ad8-5a89-9637-016461e7a795;Smartwatches & Fitness Bands;wearables;NULL

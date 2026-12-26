@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="191220261200-1" author="hrykala" context="dev">
+        <loadData tableName="category" file="db/changelog/data/category.csv"
+                  separator=";" encoding="UTF-8">
+            <column name="id" type="UUID"/>
+            <column name="name" type="STRING"/>
+            <column name="slug" type="STRING"/>
+            <column name="parent_id" type="UUID"/>
+        </loadData>
+    </changeSet>
+
+    <changeSet id="191220261200-2" author="hrykala" context="dev">
+        <loadData tableName="product" file="db/changelog/data/product.csv"
+                  separator=";" encoding="UTF-8">
+            <column name="id" type="UUID"/>
+            <column name="created_at" type="DATE"/>
+            <column name="updated_at" type="DATE"/>
+            <column name="name" type="STRING"/>
+            <column name="slug" type="STRING"/>
+            <column name="description" type="STRING"/>
+            <column name="brand" type="STRING"/>
+            <column name="category_id" type="UUID"/>
+            <column name="vat_rate" type="STRING"/>
+            <column name="status" type="STRING"/>
+            <column name="average_rating" type="NUMERIC"/>
+        </loadData>
+    </changeSet>
+
+    <changeSet id="191220261200-3" author="hrykala" context="dev">
+        <loadData tableName="product_variant" file="db/changelog/data/product_variant.csv"
+                  separator=";" encoding="UTF-8">
+            <column name="id" type="UUID"/>
+            <column name="product_id" type="UUID"/>
+            <column name="sku" type="STRING"/>
+            <column name="name" type="STRING"/>
+            <column name="price" type="NUMERIC"/>
+            <column name="compare_at_price" type="NUMERIC"/>
+            <column name="stock_quantity" type="NUMERIC"/>
+            <column name="reserved_quantity" type="NUMERIC"/>
+            <column name="active" type="BOOLEAN"/>
+        </loadData>
+    </changeSet>
+
+</databaseChangeLog>

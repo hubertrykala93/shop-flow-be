@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="191220260956" author="hrykala">
+        <createTable tableName="product_image">
+            <column name="id" type="UUID">
+                <constraints primaryKey="true" />
+            </column>
+
+            <column name="product_id" type="UUID">
+                <constraints nullable="false" foreignKeyName="fk_product_image_product_id" references="product(id)" />
+            </column>
+
+            <column name="url" type="VARCHAR(500)">
+                <constraints nullable="false" unique="true" />
+            </column>
+
+            <column name="alt" type="VARCHAR(255)" />
+
+            <column name="sort_order" type="INTEGER" defaultValueNumeric="0">
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+    </changeSet>
+</databaseChangeLog>
