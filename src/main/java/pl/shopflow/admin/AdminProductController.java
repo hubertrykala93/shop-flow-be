@@ -9,6 +9,8 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import pl.shopflow.admin.dto.AdminProductSummaryResponse;
+import pl.shopflow.admin.dto.ProductFilter;
 import pl.shopflow.common.PageDefaults;
 import pl.shopflow.common.PageResponse;
 import pl.shopflow.product.ProductService;
@@ -29,9 +31,10 @@ public class AdminProductController {
 
     @Operation(summary = "Get all products", description = "Returns a page of products in every status")
     @GetMapping
-    public PageResponse<ProductResponse> getAll(@PageableDefault(size = PageDefaults.SIZE, sort = "createdAt",
-            direction = Sort.Direction.DESC) Pageable pageable) {
-        return service.getAllForAdmin(pageable);
+    public PageResponse<AdminProductSummaryResponse> getAll(@PageableDefault(size = PageDefaults.SIZE, sort =
+            "createdAt",
+            direction = Sort.Direction.DESC) Pageable pageable, @ModelAttribute ProductFilter filter) {
+        return service.getAllForAdmin(pageable, filter);
     }
 
     @Operation(summary = "Create product", description = "Creates a product in DRAFT status; slug is generated from " +

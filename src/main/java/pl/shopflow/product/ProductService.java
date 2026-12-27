@@ -3,13 +3,17 @@ package pl.shopflow.product;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import pl.shopflow.admin.dto.AdminProductSummaryResponse;
+import pl.shopflow.admin.dto.ProductFilter;
 import pl.shopflow.category.CategoryEntity;
 import pl.shopflow.category.CategoryRepository;
 import pl.shopflow.common.BusinessException;
 import pl.shopflow.common.ErrorCode;
 import pl.shopflow.common.PageResponse;
+import pl.shopflow.config.ShopflowProperties;
 import pl.shopflow.product.dto.*;
 import pl.shopflow.utils.SlugUtils;
 
@@ -26,6 +30,7 @@ public class ProductService {
     private final ProductVariantRepository productVariantRepository;
     private final ProductVariantMapper productVariantMapper;
     private final ProductMapper mapper;
+    private final ShopflowProperties properties;
 
     @Transactional(readOnly = true)
     public PageResponse<ProductSummaryResponse> getAll(Pageable pageable) {
@@ -33,8 +38,16 @@ public class ProductService {
     }
 
     @Transactional(readOnly = true)
-    public PageResponse<ProductResponse> getAllForAdmin(Pageable pageable) {
-        return PageResponse.from(repository.findAllForAdmin(pageable).map(mapper::toResponse));
+    public PageResponse<AdminProductSummaryResponse> getAllForAdmin(Pageable pageable, ProductFilter filter) {
+        Specification<ProductEntity> specification =
+                Specification.allOf(ProductSpecification.hasStatus(filter.status()),
+                        ProductSpecification.nameOrSkuContains(filter.search()),
+                        ProductSpecification.inCategory(filter.categoryId()),
+                        ProductSpecification.lowStock(filter.lowStock(), properties.lowStockThreshold())
+                );
+
+        return PageResponse.from(repository.findAll(specification, pageable)
+                .map(product -> mapper.toAdminSummary(product, properties.lowStockThreshold())));
     }
 
     @Transactional(readOnly = true)
