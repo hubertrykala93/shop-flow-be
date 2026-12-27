@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="271220261630" author="hrykala" context="dev">
+        <update tableName="product_variant">
+            <column name="price" valueComputed="CEIL(price / 4) - 0.01"/>
+            <column name="compare_at_price" valueComputed="CEIL(compare_at_price / 4) - 0.01"/>
+        </update>
+    </changeSet>
+
+</databaseChangeLog>

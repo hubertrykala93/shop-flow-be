@@ -12,5 +12,6 @@
     <include file="db/changelog/changes/191220261200.xml" />
     <include file="db/changelog/changes/261220261310.xml" />
     <include file="db/changelog/changes/261220261400.xml" />
+    <include file="db/changelog/changes/271220261630.xml" />
 
 </databaseChangeLog>
