@@ -67,7 +67,7 @@ public class ProductEntity {
     @OrderBy("sortOrder")
     private List<ProductImageEntity> images = new ArrayList<>();
 
-    @OneToMany(mappedBy = "product")
+    @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("price, sku")
     private List<ProductVariantEntity> variants = new ArrayList<>();
 

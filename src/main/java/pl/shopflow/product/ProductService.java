@@ -128,6 +128,19 @@ public class ProductService {
     }
 
     @Transactional
+    public void delete(UUID id) {
+        ProductEntity product = repository.findById(id)
+                .orElseThrow(() -> new BusinessException(ErrorCode.PRODUCT_DOES_NOT_EXIST, "Product not found"));
+
+        if (product.getStatus() != ProductStatus.DRAFT) {
+            throw new BusinessException(ErrorCode.PRODUCT_NOT_DELETABLE,
+                    "Only draft products can be deleted. Archive the product instead.");
+        }
+
+        repository.delete(product);
+    }
+
+    @Transactional
     public ProductResponse draft(UUID id) {
         ProductEntity product = repository.findById(id)
                 .orElseThrow(() -> new BusinessException(ErrorCode.PRODUCT_DOES_NOT_EXIST, "Product not found"));

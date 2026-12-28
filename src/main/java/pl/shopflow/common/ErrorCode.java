@@ -21,7 +21,8 @@ public enum ErrorCode {
     STOCK_BELOW_RESERVED(HttpStatus.CONFLICT),
     VALIDATION_ERROR(HttpStatus.BAD_REQUEST),
     MALFORMED_REQUEST(HttpStatus.BAD_REQUEST),
-    INVALID_ENUM_VALUE(HttpStatus.BAD_REQUEST);
+    INVALID_ENUM_VALUE(HttpStatus.BAD_REQUEST),
+    PRODUCT_NOT_DELETABLE(HttpStatus.CONFLICT);
 
     private final HttpStatus status;
 }

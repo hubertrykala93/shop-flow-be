@@ -51,6 +51,14 @@ public class AdminProductController {
         return service.update(id, request);
     }
 
+    @Operation(summary = "Delete product", description = "Permanently deletes a DRAFT product with its variants and " +
+            "images. Other statuses return 409")
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable UUID id) {
+        service.delete(id);
+    }
+
     @Operation(summary = "Publish product", description = "Changes product status to ACTIVE")
     @PostMapping("/{id}/publish")
     public ProductResponse publish(@PathVariable UUID id) {
