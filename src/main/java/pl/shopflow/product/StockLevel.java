@@ -5,7 +5,7 @@ import lombok.RequiredArgsConstructor;
 
 @Getter
 @RequiredArgsConstructor
-public enum ProductStockVariant {
+public enum StockLevel {
     OUT_OF_STOCK("Out of Stock"),
     LOW("Low"),
     IN_STOCK("In Stock");

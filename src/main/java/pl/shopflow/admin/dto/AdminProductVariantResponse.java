@@ -1,4 +1,4 @@
-package pl.shopflow.product.dto;
+package pl.shopflow.admin.dto;
 
 import java.math.BigDecimal;
 import java.util.UUID;

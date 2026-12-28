@@ -20,7 +20,7 @@ public interface ProductMapper {
     @Mapping(target = "stock", expression = "java(stock(product))")
     @Mapping(target = "variantsCount", expression = "java(variantsCount(product))")
     @Mapping(target = "imageUrl", expression = "java(imageUrl(product))")
-    @Mapping(target = "stockVariant", expression = "java(stockVariant(product, lowStockThreshold))")
+    @Mapping(target = "stockLevel", expression = "java(stockLevel(product, lowStockThreshold))")
     AdminProductSummaryResponse toAdminSummary(ProductEntity product, @Context int lowStockThreshold);
 
     default BigDecimal minPrice(ProductEntity product) {
@@ -45,15 +45,15 @@ public interface ProductMapper {
         return product.getImages().stream().map(ProductImageEntity::getUrl).limit(1).findFirst().orElse(null);
     }
 
-    default ProductStockVariant stockVariant(ProductEntity product, int lowStockThreshold) {
+    default StockLevel stockLevel(ProductEntity product, int lowStockThreshold) {
         int stock = product.getVariants().stream().mapToInt(v -> v.getStockQuantity() - v.getReservedQuantity()).sum();
 
         if (stock == 0) {
-            return ProductStockVariant.OUT_OF_STOCK;
+            return StockLevel.OUT_OF_STOCK;
         } else if (stock > 0 && stock < lowStockThreshold) {
-            return ProductStockVariant.LOW;
+            return StockLevel.LOW;
         } else {
-            return ProductStockVariant.IN_STOCK;
+            return StockLevel.IN_STOCK;
         }
     }
 

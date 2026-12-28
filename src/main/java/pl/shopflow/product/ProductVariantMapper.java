@@ -1,7 +1,7 @@
 package pl.shopflow.product;
 
 import org.mapstruct.*;
-import pl.shopflow.product.dto.AdminProductVariantResponse;
+import pl.shopflow.admin.dto.AdminProductVariantResponse;
 import pl.shopflow.product.dto.ProductVariantRequest;
 import pl.shopflow.product.dto.ProductVariantResponse;
 

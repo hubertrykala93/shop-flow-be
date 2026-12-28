@@ -10,11 +10,11 @@ import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import pl.shopflow.admin.dto.AdminProductSummaryResponse;
-import pl.shopflow.admin.dto.ProductFilter;
+import pl.shopflow.admin.dto.AdminProductFilter;
 import pl.shopflow.common.PageDefaults;
 import pl.shopflow.common.PageResponse;
 import pl.shopflow.product.ProductService;
-import pl.shopflow.product.dto.AdminProductVariantResponse;
+import pl.shopflow.admin.dto.AdminProductVariantResponse;
 import pl.shopflow.product.dto.ProductRequest;
 import pl.shopflow.product.dto.ProductResponse;
 import pl.shopflow.product.dto.ProductVariantRequest;
@@ -33,7 +33,7 @@ public class AdminProductController {
     @GetMapping
     public PageResponse<AdminProductSummaryResponse> getAll(@PageableDefault(size = PageDefaults.SIZE, sort =
             "createdAt",
-            direction = Sort.Direction.DESC) Pageable pageable, @ModelAttribute ProductFilter filter) {
+            direction = Sort.Direction.DESC) Pageable pageable, @ModelAttribute AdminProductFilter filter) {
         return service.getAllForAdmin(pageable, filter);
     }
 

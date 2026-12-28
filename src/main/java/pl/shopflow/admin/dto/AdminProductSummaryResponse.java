@@ -1,7 +1,7 @@
 package pl.shopflow.admin.dto;
 
 import pl.shopflow.product.ProductStatus;
-import pl.shopflow.product.ProductStockVariant;
+import pl.shopflow.product.StockLevel;
 import pl.shopflow.product.VatRate;
 import pl.shopflow.product.dto.ProductCategoryResponse;
 import pl.shopflow.product.dto.ProductImageResponse;
@@ -31,7 +31,7 @@ public record AdminProductSummaryResponse(
         long stock,
         long variantsCount,
         String imageUrl,
-        ProductStockVariant stockVariant
+        StockLevel stockLevel
 ) {
 
 }

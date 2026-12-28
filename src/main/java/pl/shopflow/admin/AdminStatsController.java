@@ -6,7 +6,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import pl.shopflow.admin.dto.StatsResponse;
+import pl.shopflow.admin.dto.AdminStatsResponse;
 
 @RestController
 @RequestMapping("/api/admin/stats")
@@ -18,7 +18,7 @@ public class AdminStatsController {
 
     @GetMapping
     @Operation(summary = "Get admin statistics", description = "Returns an admin sidebar statistics")
-    public StatsResponse getStats() {
+    public AdminStatsResponse getStats() {
         return statsService.getStats();
     }
 }

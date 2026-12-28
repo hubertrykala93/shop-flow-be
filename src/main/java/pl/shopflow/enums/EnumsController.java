@@ -11,13 +11,13 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/enums")
 @RequiredArgsConstructor
-public class EnumController {
+public class EnumsController {
 
     private final EnumsService enumsService;
 
     @Operation(summary = "Get enum values", description = "Returns all enums used by the API with their labels")
     @GetMapping
-    public EnumResponse getEnums() {
+    public EnumsResponse getEnums() {
         return this.enumsService.getEnums();
     }
 }

@@ -7,7 +7,8 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import pl.shopflow.admin.dto.AdminProductSummaryResponse;
-import pl.shopflow.admin.dto.ProductFilter;
+import pl.shopflow.admin.dto.AdminProductFilter;
+import pl.shopflow.admin.dto.AdminProductVariantResponse;
 import pl.shopflow.category.CategoryEntity;
 import pl.shopflow.category.CategoryRepository;
 import pl.shopflow.common.BusinessException;
@@ -38,7 +39,7 @@ public class ProductService {
     }
 
     @Transactional(readOnly = true)
-    public PageResponse<AdminProductSummaryResponse> getAllForAdmin(Pageable pageable, ProductFilter filter) {
+    public PageResponse<AdminProductSummaryResponse> getAllForAdmin(Pageable pageable, AdminProductFilter filter) {
         Specification<ProductEntity> specification =
                 Specification.allOf(ProductSpecification.hasStatus(filter.status()),
                         ProductSpecification.nameOrSkuContains(filter.search()),
